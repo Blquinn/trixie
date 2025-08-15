@@ -1,0 +1,36 @@
+import { AppState } from "state.slint";
+
+export component MiddleBar inherits Rectangle {
+    background: #323232;
+    width: 246px;
+
+    VerticalLayout {
+        alignment: start;
+        spacing: 8px;
+        padding: 8px;
+
+        for room in AppState.room_list: Rectangle {
+            padding: 8px;
+            border-width: 2px;
+            border-radius: 4px;
+            border-color: grey;
+
+            HorizontalLayout {
+                alignment: space-between;
+                spacing: 4px;
+                padding: 8px;
+
+                Text {
+                    text: room.name;
+                }
+
+                Image {
+                    source: @image-url("images/heroicons/academic-cap.svg");
+                    height: 1.5rem;
+                    width: 1.5rem;
+                    colorize: white;
+                }
+            }
+        }
+    }
+}

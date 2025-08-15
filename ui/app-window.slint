@@ -1,18 +1,21 @@
 import { Button, VerticalBox } from "std-widgets.slint";
+import { MiddleBar } from "middle-bar.slint";
+import { SideBar } from "side-bar.slint";
+import { Room } from "room.slint";
+
+import { AppState, Room } from "state.slint";
+
+export { AppState }
 
 export component AppWindow inherits Window {
-    in-out property <int> counter: 42;
-    callback request-increase-value();
-    VerticalBox {
-        Text {
-            text: "Counter: \{root.counter}";
-        }
+    min-height: 300px;
+    min-width: 500px;
+    preferred-height: 600px;
+    preferred-width: 800px;
 
-        Button {
-            text: "Increase value";
-            clicked => {
-                root.request-increase-value();
-            }
-        }
+    HorizontalLayout {
+        SideBar {}
+        MiddleBar {}
+        Room {}
     }
 }

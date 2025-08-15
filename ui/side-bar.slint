@@ -1,0 +1,106 @@
+export component SideBar inherits Rectangle {
+    background: #222222;
+    width: 48px;
+
+            // Top Section
+            VerticalLayout {
+        alignment: space-between;
+
+        VerticalLayout {
+            padding-top: 8px;
+            spacing: 24px;
+
+                    // User Icon
+                    HorizontalLayout {
+                alignment: center;
+
+                Rectangle {
+                    border-radius: 16px;
+                    width: 32px;
+                    height: 32px;
+                    background: purple;
+
+                    Text {
+                        text: "B";
+                        font-size: 20px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                        horizontal-alignment: center;
+                        color: #ffffffa3;
+                    }
+                }
+            }
+
+                    // Home Button
+                    HorizontalLayout {
+                alignment: center;
+
+                Rectangle {
+                    border-radius: 4px;
+                    width: 32px;
+                    height: 32px;
+                    background: #2b2b2b;
+
+                    border-color: whitesmoke;
+                    border-width: 2px;
+
+                    Image {
+                        width: 16px;
+                        height: 16px;
+                        source: @image-url("images/heroicons/home.svg");
+                        vertical-alignment: center;
+                        horizontal-alignment: center;
+                        colorize: whitesmoke;
+                    }
+                }
+            }
+
+                    // Add space icon
+                    HorizontalLayout {
+                alignment: center;
+
+                Image {
+                    width: 18px;
+                    height: 18px;
+                    source: @image-url("images/heroicons/plus.svg");
+                    vertical-alignment: center;
+                    horizontal-alignment: center;
+                    colorize: whitesmoke;
+                }
+            }
+        }
+
+                // Bottom Section
+                VerticalLayout {
+            padding-bottom: 8px;
+            spacing: 24px;
+
+            HorizontalLayout {
+                alignment: center;
+
+                Rectangle {
+                    width: 32px;
+                    height: 32px;
+
+                    Image {
+                        colorize: whitesmoke;
+                        source: @image-url("images/heroicons/chat-bubble-square.svg");
+                    }
+                }
+            }
+
+            HorizontalLayout {
+                alignment: center;
+                Rectangle {
+                    width: 32px;
+                    height: 32px;
+
+                    Image {
+                        colorize: whitesmoke;
+                        source: @image-url("images/heroicons/cog-8-point.svg");
+                    }
+                }
+            }
+        }
+    }
+}
