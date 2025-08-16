@@ -1,31 +1,71 @@
 import { AppState, RoomKind, RoomSelection } from "state.slint";
 import { HorizontalBox, ScrollView, VerticalBox } from "std-widgets.slint";
 import { ColorPalette } from "styling/palette.slint";
+import { Typography } from "styling/typography.slint";
+
+component RoomIcon inherits Rectangle {
+    in property <brush> background-color: purple;
+    in property <string> text;
+
+    width: 32px;
+    height: 32px;
+    border-radius: self.width / 2;
+    background: background-color;
+
+    Text {
+        text: root.text;
+        font-size: 20px;
+        font-weight: Typography.label_large.font-weight;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+        color: #ffffffa3;
+    }
+}
 
 component RoomButton inherits Rectangle {
     in property <bool> selected;
     in property <string> title;
     callback clicked();
 
-    padding: 8px;
+    padding: 4px;
     border-width: 2px;
     border-radius: 8px;
 
     HorizontalLayout {
         alignment: space-between;
-        spacing: 4px;
-        padding: 8px;
+        padding: 4px;
 
-        Text {
-            color: ColorPalette.on_surface_variant;
-            text: title;
+        HorizontalLayout {
+            spacing: 8px;
+
+            RoomIcon {
+                text: "R";
+            }
+
+            VerticalLayout {
+                alignment: center;
+
+                Text {
+                    color: ColorPalette.on_surface_variant;
+                    font-size: Typography.label_medium.font-size;
+                    font-weight: Typography.label_medium.font-weight;
+                    text: title;
+                }
+            }
         }
 
-        Image {
-            source: @image-url("images/heroicons/academic-cap.svg");
-            height: 1.5rem;
-            width: 1.5rem;
-            colorize: ColorPalette.on_surface_variant;
+        extra-buttons := HorizontalLayout {
+            visible: ta.has-hover;
+
+            Rectangle {
+                padding: 8px;
+                Image {
+                    width: 16px;
+                    height: 16px;
+                    colorize: ColorPalette.on_surface_variant;
+                    source: @image-url("images/heroicons/ellipsis-horizontal.svg");
+                }
+            }
         }
     }
 
@@ -50,11 +90,12 @@ export component MiddleBar inherits Rectangle {
     width: 246px;
 
     VerticalLayout {
+        padding: 8px;
 
         HorizontalLayout {
             spacing: 8px;
-            height: 48px;
-            padding: 8px;
+            height: 32px;
+            // padding: 8px;
 
             Rectangle {
                 padding: 8px;
@@ -81,9 +122,10 @@ export component MiddleBar inherits Rectangle {
 
                         Text {
                             text: "Search";
-                            color: ColorPalette.on_surface_variant;
                             vertical-alignment: center;
-                            font-size: 10pt;
+                            color: ColorPalette.on_surface_variant;
+                            font-size: Typography.label_medium.font-size;
+                            font-weight: Typography.label_medium.font-weight;
                         }
                     }
                 }
@@ -112,8 +154,6 @@ export component MiddleBar inherits Rectangle {
                 spacing: 8px;
 
                 HorizontalLayout {
-                    padding-left: 8px;
-                    padding-right: 8px;
                     spacing: 8px;
 
                     Image {
@@ -124,8 +164,9 @@ export component MiddleBar inherits Rectangle {
                     }
 
                     Text {
-                        font-weight: 600;
                         color: ColorPalette.on_surface_variant;
+                        font-weight: Typography.label_large.font-weight;
+                        font-size: Typography.label_large.font-size;
                         text: "People";
                     }
                 }
@@ -133,7 +174,6 @@ export component MiddleBar inherits Rectangle {
                 VerticalLayout {
                     alignment: start;
                     spacing: 4px;
-                    padding: 8px;
 
                     for dm in AppState.dm-list: RoomButton {
                         selected: AppState.selected-room.room-kind == RoomKind.dm && AppState.selected-room.name == dm.name;
@@ -147,10 +187,42 @@ export component MiddleBar inherits Rectangle {
                     }
                 }
 
+                HorizontalLayout {
+                    // padding-left: 8px;
+                    alignment: space-between;
+
+                    HorizontalLayout {
+                        spacing: 8px;
+
+                        Image {
+                            width: 16px;
+                            height: 16px;
+                            colorize: ColorPalette.on_surface_variant;
+                            source: @image-url("images/heroicons/chevron-down.svg");
+                        }
+
+                        Text {
+                            color: ColorPalette.on_surface_variant;
+                            font-weight: Typography.label_large.font-weight;
+                            font-size: Typography.label_large.font-size;
+                            text: "Rooms";
+                        }
+                    }
+
+                    Rectangle {
+                        padding: 8px;
+                        Image {
+                            width: 16px;
+                            height: 16px;
+                            colorize: ColorPalette.on_surface_variant;
+                            source: @image-url("images/heroicons/ellipsis-horizontal.svg");
+                        }
+                    }
+                }
+
                 VerticalLayout {
                     alignment: start;
                     spacing: 4px;
-                    padding: 8px;
 
                     for room in AppState.room_list: RoomButton {
                         selected: AppState.selected-room.room-kind == RoomKind.room && AppState.selected-room.name == room.name;

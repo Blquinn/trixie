@@ -1,4 +1,5 @@
 import { ColorPalette } from "styling/palette.slint";
+import { Typography } from "styling/typography.slint";
 
 component SideBarButton inherits Rectangle {
     in property <bool> selected;
@@ -44,7 +45,7 @@ component UserButton inherits Rectangle {
     Text {
         text: root.text;
         font-size: 20px;
-        font-weight: 600;
+        font-weight: Typography.label_large.font-weight;
         vertical-alignment: center;
         horizontal-alignment: center;
         color: #ffffffa3;
