@@ -70,6 +70,7 @@ component RoomButton inherits Rectangle {
     }
 
     ta := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
         clicked => {
             root.clicked();
         }
@@ -85,6 +86,67 @@ component RoomButton inherits Rectangle {
     ]
 }
 
+component SearchBar inherits HorizontalLayout {
+    spacing: 8px;
+    height: 32px;
+
+    Rectangle {
+        padding: 8px;
+        background: ColorPalette.surface_variant;
+        border-radius: 8px;
+
+        HorizontalLayout {
+            padding-left: 8px;
+            spacing: 8px;
+
+            VerticalLayout {
+                alignment: center;
+
+                Image {
+                    height: 20px;
+                    width: 20px;
+                    colorize: ColorPalette.on_surface_variant;
+                    source: @image-url("images/heroicons/magnifying-glass.svg");
+                }
+            }
+
+            VerticalLayout {
+                alignment: center;
+
+                Text {
+                    text: "Search";
+                    vertical-alignment: center;
+                    color: ColorPalette.on_surface_variant;
+                    font-size: Typography.label_medium.font-size;
+                    font-weight: Typography.label_medium.font-weight;
+                }
+            }
+        }
+
+        TouchArea {
+            mouse-cursor: MouseCursor.pointer;
+        }
+    }
+
+    Rectangle {
+        padding: 8px;
+        background: ColorPalette.surface_variant;
+        border-radius: 8px;
+        width: 32px;
+
+        Image {
+            height: 20px;
+            width: 20px;
+            colorize: ColorPalette.on_surface_variant;
+            source: @image-url("images/heroicons/compass.svg");
+        }
+
+        TouchArea {
+            mouse-cursor: MouseCursor.pointer;
+        }
+    }
+}
+
 export component MiddleBar inherits Rectangle {
     background: ColorPalette.surface_bright.darker(0.2);
     width: 246px;
@@ -92,59 +154,7 @@ export component MiddleBar inherits Rectangle {
     VerticalLayout {
         padding: 8px;
 
-        HorizontalLayout {
-            spacing: 8px;
-            height: 32px;
-            // padding: 8px;
-
-            Rectangle {
-                padding: 8px;
-                background: ColorPalette.surface_variant;
-                border-radius: 8px;
-
-                HorizontalLayout {
-                    padding-left: 8px;
-                    spacing: 8px;
-
-                    VerticalLayout {
-                        alignment: center;
-
-                        Image {
-                            height: 20px;
-                            width: 20px;
-                            colorize: ColorPalette.on_surface_variant;
-                            source: @image-url("images/heroicons/magnifying-glass.svg");
-                        }
-                    }
-
-                    VerticalLayout {
-                        alignment: center;
-
-                        Text {
-                            text: "Search";
-                            vertical-alignment: center;
-                            color: ColorPalette.on_surface_variant;
-                            font-size: Typography.label_medium.font-size;
-                            font-weight: Typography.label_medium.font-weight;
-                        }
-                    }
-                }
-            }
-
-            Rectangle {
-                padding: 8px;
-                background: ColorPalette.surface_variant;
-                border-radius: 8px;
-                width: 32px;
-
-                Image {
-                    height: 20px;
-                    width: 20px;
-                    colorize: ColorPalette.on_surface_variant;
-                    source: @image-url("images/heroicons/compass.svg");
-                }
-            }
-        }
+        SearchBar { }
 
         ScrollView {
 

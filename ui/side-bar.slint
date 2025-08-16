@@ -16,7 +16,9 @@ component SideBarButton inherits Rectangle {
         source: icon-source;
     }
 
-    ta := TouchArea {}
+    ta := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+    }
 
     states [
         pressed when ta.pressed: {
@@ -51,7 +53,9 @@ component UserButton inherits Rectangle {
         color: #ffffffa3;
     }
 
-    ta := TouchArea {}
+    ta := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+    }
 
     states [
         pressed when ta.pressed: {
