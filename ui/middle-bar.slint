@@ -2,25 +2,7 @@ import { AppState, RoomKind, RoomSelection } from "state.slint";
 import { HorizontalBox, ScrollView, VerticalBox } from "std-widgets.slint";
 import { ColorPalette } from "styling/palette.slint";
 import { Typography } from "styling/typography.slint";
-
-component RoomIcon inherits Rectangle {
-    in property <brush> background-color: purple;
-    in property <string> text;
-
-    width: 32px;
-    height: 32px;
-    border-radius: self.width / 2;
-    background: background-color;
-
-    Text {
-        text: root.text;
-        font-size: 20px;
-        font-weight: Typography.label_large.font-weight;
-        vertical-alignment: center;
-        horizontal-alignment: center;
-        color: #ffffffa3;
-    }
-}
+import { Avatar } from "components/avatar.slint";
 
 component RoomButton inherits Rectangle {
     in property <bool> selected;
@@ -38,7 +20,7 @@ component RoomButton inherits Rectangle {
         HorizontalLayout {
             spacing: 8px;
 
-            RoomIcon {
+            Avatar {
                 text: "R";
             }
 

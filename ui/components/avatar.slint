@@ -1,0 +1,20 @@
+import { Typography } from "../styling/typography.slint";
+
+export component Avatar inherits Rectangle {
+    in property <brush> background-color: purple;
+    in property <string> text;
+
+    width: 32px;
+    height: 32px;
+    border-radius: self.width / 2;
+    background: background-color;
+
+    Text {
+        text: root.text;
+        font-size: root.height - 12px;
+        font-weight: Typography.label_large.font-weight;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+        color: #ffffffa3;
+    }
+}

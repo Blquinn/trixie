@@ -1,5 +1,6 @@
 import { ColorPalette } from "styling/palette.slint";
 import { Typography } from "styling/typography.slint";
+import { Avatar } from "components/avatar.slint";
 
 component SideBarButton inherits Rectangle {
     in property <bool> selected;
@@ -36,21 +37,13 @@ component SideBarButton inherits Rectangle {
 }
 
 component UserButton inherits Rectangle {
-    in property <brush> background-color: purple;
     in property <string> text;
 
-    width: 32px;
-    height: 32px;
-    border-radius: self.width / 2;
-    background: background-color;
+    width: avatar.height;
+    height: avatar.width;
 
-    Text {
+    avatar := Avatar {
         text: root.text;
-        font-size: 20px;
-        font-weight: Typography.label_large.font-weight;
-        vertical-alignment: center;
-        horizontal-alignment: center;
-        color: #ffffffa3;
     }
 
     ta := TouchArea {
@@ -59,10 +52,10 @@ component UserButton inherits Rectangle {
 
     states [
         pressed when ta.pressed: {
-            root.background: root.background-color.darker(0.2);
+            avatar.background: avatar.background-color.darker(0.2);
         }
         hovered when ta.has-hover: {
-            root.background: root.background-color.brighter(0.2);
+            avatar.background: avatar.background-color.brighter(0.2);
         }
     ]
 }
