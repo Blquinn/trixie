@@ -1,34 +1,167 @@
-import { AppState } from "state.slint";
+import { AppState, RoomKind, RoomSelection } from "state.slint";
+import { HorizontalBox, ScrollView, VerticalBox } from "std-widgets.slint";
+import { ColorPalette } from "styling/palette.slint";
+
+component RoomButton inherits Rectangle {
+    in property <bool> selected;
+    in property <string> title;
+    callback clicked();
+
+    padding: 8px;
+    border-width: 2px;
+    border-radius: 8px;
+
+    HorizontalLayout {
+        alignment: space-between;
+        spacing: 4px;
+        padding: 8px;
+
+        Text {
+            color: ColorPalette.on_surface_variant;
+            text: title;
+        }
+
+        Image {
+            source: @image-url("images/heroicons/academic-cap.svg");
+            height: 1.5rem;
+            width: 1.5rem;
+            colorize: ColorPalette.on_surface_variant;
+        }
+    }
+
+    ta := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
+
+    states [
+        selected when root.selected: {
+            root.background: ColorPalette.surface_variant;
+        }
+        hovered when ta.has-hover: {
+            root.background: ColorPalette.surface_variant.darker(0.2);
+        }
+    ]
+}
 
 export component MiddleBar inherits Rectangle {
-    background: #323232;
+    background: ColorPalette.surface_bright.darker(0.2);
     width: 246px;
 
     VerticalLayout {
-        alignment: start;
-        spacing: 8px;
-        padding: 8px;
 
-        for room in AppState.room_list: Rectangle {
+        HorizontalLayout {
+            spacing: 8px;
+            height: 48px;
             padding: 8px;
-            border-width: 2px;
-            border-radius: 4px;
-            border-color: grey;
 
-            HorizontalLayout {
-                alignment: space-between;
-                spacing: 4px;
+            Rectangle {
                 padding: 8px;
+                background: ColorPalette.surface_variant;
+                border-radius: 8px;
 
-                Text {
-                    text: room.name;
+                HorizontalLayout {
+                    padding-left: 8px;
+                    spacing: 8px;
+
+                    VerticalLayout {
+                        alignment: center;
+
+                        Image {
+                            height: 20px;
+                            width: 20px;
+                            colorize: ColorPalette.on_surface_variant;
+                            source: @image-url("images/heroicons/magnifying-glass.svg");
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+
+                        Text {
+                            text: "Search";
+                            color: ColorPalette.on_surface_variant;
+                            vertical-alignment: center;
+                            font-size: 10pt;
+                        }
+                    }
                 }
+            }
+
+            Rectangle {
+                padding: 8px;
+                background: ColorPalette.surface_variant;
+                border-radius: 8px;
+                width: 32px;
 
                 Image {
-                    source: @image-url("images/heroicons/academic-cap.svg");
-                    height: 1.5rem;
-                    width: 1.5rem;
-                    colorize: white;
+                    height: 20px;
+                    width: 20px;
+                    colorize: ColorPalette.on_surface_variant;
+                    source: @image-url("images/heroicons/compass.svg");
+                }
+            }
+        }
+
+        ScrollView {
+
+            VerticalLayout {
+                padding-top: 8px;
+                alignment: start;
+                spacing: 8px;
+
+                HorizontalLayout {
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    spacing: 8px;
+
+                    Image {
+                        width: 16px;
+                        height: 16px;
+                        colorize: ColorPalette.on_surface_variant;
+                        source: @image-url("images/heroicons/chevron-down.svg");
+                    }
+
+                    Text {
+                        font-weight: 600;
+                        color: ColorPalette.on_surface_variant;
+                        text: "People";
+                    }
+                }
+
+                VerticalLayout {
+                    alignment: start;
+                    spacing: 4px;
+                    padding: 8px;
+
+                    for dm in AppState.dm-list: RoomButton {
+                        selected: AppState.selected-room.room-kind == RoomKind.dm && AppState.selected-room.name == dm.name;
+                        title: dm.name;
+                        clicked => {
+                            AppState.selected-room = {
+                                room-kind: RoomKind.dm,
+                                name: dm.name,
+                            };
+                        }
+                    }
+                }
+
+                VerticalLayout {
+                    alignment: start;
+                    spacing: 4px;
+                    padding: 8px;
+
+                    for room in AppState.room_list: RoomButton {
+                        selected: AppState.selected-room.room-kind == RoomKind.room && AppState.selected-room.name == room.name;
+                        title: room.name;
+                        clicked => {
+                            AppState.selected-room = {
+                                room-kind: RoomKind.room,
+                                name: room.name,
+                            };
+                        }
+                    }
                 }
             }
         }

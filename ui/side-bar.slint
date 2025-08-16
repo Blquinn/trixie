@@ -1,104 +1,128 @@
+import { ColorPalette } from "styling/palette.slint";
+
+component SideBarButton inherits Rectangle {
+    in property <bool> selected;
+    in property <image> icon-source;
+    in property <length> icon-padding: 4px;
+
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+
+    Image {
+        padding: root.icon-padding;
+        colorize: ColorPalette.on_surface;
+        source: icon-source;
+    }
+
+    ta := TouchArea {}
+
+    states [
+        pressed when ta.pressed: {
+            root.background: ColorPalette.surface;
+        }
+        hovered when ta.has-hover: {
+            root.background: ColorPalette.inverse_on_surface;
+        }
+        selected when root.selected: {
+            root.background: ColorPalette.inverse_on_surface;
+            root.border-color: ColorPalette.on_surface;
+            root.border-width: 2px;
+        }
+    ]
+}
+
+component UserButton inherits Rectangle {
+    in property <brush> background-color: purple;
+    in property <string> text;
+
+    width: 32px;
+    height: 32px;
+    border-radius: self.width / 2;
+    background: background-color;
+
+    Text {
+        text: root.text;
+        font-size: 20px;
+        font-weight: 600;
+        vertical-alignment: center;
+        horizontal-alignment: center;
+        color: #ffffffa3;
+    }
+
+    ta := TouchArea {}
+
+    states [
+        pressed when ta.pressed: {
+            root.background: root.background-color.darker(0.2);
+        }
+        hovered when ta.has-hover: {
+            root.background: root.background-color.brighter(0.2);
+        }
+    ]
+}
+
 export component SideBar inherits Rectangle {
-    background: #222222;
+    background: ColorPalette.surface.brighter(0.5);
     width: 48px;
 
-            // Top Section
-            VerticalLayout {
+    // Top Section
+    VerticalLayout {
         alignment: space-between;
 
         VerticalLayout {
             padding-top: 8px;
             spacing: 24px;
 
-                    // User Icon
-                    HorizontalLayout {
+            // User Icon
+            HorizontalLayout {
                 alignment: center;
 
-                Rectangle {
-                    border-radius: 16px;
-                    width: 32px;
-                    height: 32px;
-                    background: purple;
-
-                    Text {
-                        text: "B";
-                        font-size: 20px;
-                        font-weight: 600;
-                        vertical-alignment: center;
-                        horizontal-alignment: center;
-                        color: #ffffffa3;
-                    }
+                UserButton {
+                    text: "B";
                 }
             }
 
-                    // Home Button
-                    HorizontalLayout {
+            // Home Button
+            HorizontalLayout {
                 alignment: center;
 
-                Rectangle {
-                    border-radius: 4px;
-                    width: 32px;
-                    height: 32px;
-                    background: #2b2b2b;
-
-                    border-color: whitesmoke;
-                    border-width: 2px;
-
-                    Image {
-                        width: 16px;
-                        height: 16px;
-                        source: @image-url("images/heroicons/home.svg");
-                        vertical-alignment: center;
-                        horizontal-alignment: center;
-                        colorize: whitesmoke;
-                    }
+                SideBarButton {
+                    selected: true;
+                    icon-source: @image-url("images/heroicons/home.svg");
+                    icon-padding: 10px;
                 }
             }
 
-                    // Add space icon
-                    HorizontalLayout {
+            // Add space icon
+            HorizontalLayout {
                 alignment: center;
 
-                Image {
-                    width: 18px;
-                    height: 18px;
-                    source: @image-url("images/heroicons/plus.svg");
-                    vertical-alignment: center;
-                    horizontal-alignment: center;
-                    colorize: whitesmoke;
+                SideBarButton {
+                    icon-source: @image-url("images/heroicons/plus.svg");
+                    icon-padding: 10px;
                 }
             }
         }
 
-                // Bottom Section
-                VerticalLayout {
+        // Bottom Section
+        VerticalLayout {
             padding-bottom: 8px;
             spacing: 24px;
 
             HorizontalLayout {
                 alignment: center;
 
-                Rectangle {
-                    width: 32px;
-                    height: 32px;
-
-                    Image {
-                        colorize: whitesmoke;
-                        source: @image-url("images/heroicons/chat-bubble-square.svg");
-                    }
+                SideBarButton {
+                    icon-source: @image-url("images/heroicons/chat-bubble-square.svg");
                 }
             }
 
             HorizontalLayout {
                 alignment: center;
-                Rectangle {
-                    width: 32px;
-                    height: 32px;
 
-                    Image {
-                        colorize: whitesmoke;
-                        source: @image-url("images/heroicons/cog-8-point.svg");
-                    }
+                SideBarButton {
+                    icon-source: @image-url("images/heroicons/cog-8-point.svg");
                 }
             }
         }

@@ -7,7 +7,7 @@ use std::error::Error;
 slint::include_modules!();
 
 fn main() -> Result<(), Box<dyn Error>> {
-    env_logger::init();
+    init_env();
 
     info!("It begins");
 
@@ -15,14 +15,37 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     let state = ui.global::<AppState>();
 
-    state.set_room_list([
-        Room{name: "Room 1".into()},
-        Room{name: "Room 2".into()},
-        Room{name: "Room 3".into()},
-        Room{name: "Room 4".into()},
-    ].into());
+    state.set_room_list(
+        [
+            Room {
+                name: "Room 1".into(),
+            },
+            Room {
+                name: "Room 2".into(),
+            },
+            Room {
+                name: "Room 3".into(),
+            },
+            Room {
+                name: "Room 4".into(),
+            },
+        ]
+        .into(),
+    );
 
     ui.run()?;
 
     Ok(())
+}
+
+fn init_env() {
+    if let Err(_) = std::env::var("SLINT_BACKEND") {
+        std::env::set_var("SLINT_BACKEND", "winit-skia");
+    }
+
+    if let Err(_) = std::env::var("RUST_LOG") {
+        std::env::set_var("RUST_LOG", "info");
+    }
+
+    env_logger::init();
 }
