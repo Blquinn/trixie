@@ -1,8 +1,39 @@
 import { ColorPalette } from "styling/palette.slint";
-import { Button } from "std-widgets.slint";
+import { Button, HorizontalBox, TextEdit, LineEdit } from "std-widgets.slint";
 import { AppState, RoomKind } from "state.slint";
 import { Typography } from "styling/typography.slint";
 import { Avatar } from "components/avatar.slint";
+
+
+component UtilityButton inherits Rectangle {
+    in property <image> icon-source;
+    in property <length> icon-size: root.width - 8px;
+
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    accessible-role: button;
+
+    Image {
+        height: icon-size;
+        width: icon-size;
+        colorize: ColorPalette.on_surface;
+        source: icon-source;
+    }
+
+    ta := TouchArea {
+        mouse-cursor: MouseCursor.pointer;
+    }
+
+    states [
+        pressed when ta.pressed: {
+            root.background: ColorPalette.surface_variant;
+        }
+        hovered when ta.has-hover: {
+            root.background: ColorPalette.inverse_on_surface;
+        }
+    ]
+}
 
 export component Chat inherits Rectangle {
     background: ColorPalette.background;
@@ -39,12 +70,24 @@ export component Chat inherits Rectangle {
 
             // Right side
             HorizontalLayout {
-                spacing: 8px;
-                Button {
-                    text: "Foo";
+                spacing: 12px;
+
+                UtilityButton {
+                    icon-source: @image-url("images/heroicons/video-camera.svg");
                 }
-                Button {
-                    text: "Bar";
+
+                UtilityButton {
+                    icon-source: @image-url("images/heroicons/phone.svg");
+                    icon-size: 22px;
+                }
+
+                UtilityButton {
+                    icon-source: @image-url("images/heroicons/magnifying-glass.svg");
+                    icon-size: 22px;
+                }
+
+                UtilityButton {
+                    icon-source: @image-url("images/heroicons/ellipsis-horizontal.svg");
                 }
             }
         }
@@ -53,16 +96,64 @@ export component Chat inherits Rectangle {
             vertical-stretch: 1;
         }
 
-        Rectangle {
-            // vertical-stretch: 1;
-            // Right side
-            HorizontalLayout {
-                spacing: 8px;
-                Button {
-                    text: "Foo";
+        HorizontalLayout {
+            spacing: 8px;
+
+            VerticalLayout {
+                alignment: end;
+
+                UtilityButton {
+                    icon-source: @image-url("images/heroicons/face-smile.svg");
+                    icon-size: 20px;
                 }
-                Button {
-                    text: "Bar";
+            }
+
+            Rectangle {
+                padding: 8px;
+                background: ColorPalette.surface_container_highest;
+                border-radius: 16px;
+
+                VerticalLayout {
+                    alignment: center;
+                    padding-left: 16px;
+                    padding-right: 16px;
+                    padding-top: 4px;
+                    padding-bottom: 4px;
+
+                    ti := TextInput {
+                        font-size: Typography.label_medium.font-size;
+                        single-line: false;
+                        selection-background-color: ColorPalette.primary;
+                        selection-foreground-color: ColorPalette.on_primary;
+                        color: ColorPalette.on_surface;
+                    }
+                }
+
+                Text {
+                    y: ti.y;
+                    x: ti.x;
+                    visible: ti.text.is-empty;
+                    text: "Message";
+                    font-size: Typography.label_medium.font-size;
+                    color: ColorPalette.on_surface.with-alpha(0.5);
+                }
+            }
+
+            VerticalLayout {
+                alignment: end;
+
+                UtilityButton {
+                    icon-source: @image-url("images/heroicons/microphone.svg");
+                    icon-size: 20px;
+                }
+            }
+
+            VerticalLayout {
+                alignment: end;
+
+                UtilityButton {
+                    icon-source: @image-url("images/heroicons/paperclip.svg");
+                    icon-size: 20px;
                 }
             }
         }

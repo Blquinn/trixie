@@ -12,6 +12,7 @@ component RoomButton inherits Rectangle {
     padding: 4px;
     border-width: 2px;
     border-radius: 8px;
+    accessible-role: button;
 
     HorizontalLayout {
         alignment: space-between;
@@ -77,8 +78,9 @@ component SearchBar inherits HorizontalLayout {
 
     Rectangle {
         padding: 8px;
-        background: ColorPalette.surface_variant;
+        background: ColorPalette.surface_container_highest;
         border-radius: 8px;
+        accessible-role: button;
 
         HorizontalLayout {
             padding-left: 8px;
@@ -115,9 +117,10 @@ component SearchBar inherits HorizontalLayout {
 
     Rectangle {
         padding: 8px;
-        background: ColorPalette.surface_variant;
+        background: ColorPalette.surface_container_highest;
         border-radius: 8px;
         width: 32px;
+        accessible-role: button;
 
         Image {
             height: 20px;
@@ -133,7 +136,7 @@ component SearchBar inherits HorizontalLayout {
 }
 
 export component MiddleBar inherits Rectangle {
-    background: ColorPalette.surface_bright.darker(0.2);
+    background: ColorPalette.surface_container;
     width: 246px;
 
     VerticalLayout {

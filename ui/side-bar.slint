@@ -5,14 +5,16 @@ import { Avatar } from "components/avatar.slint";
 component SideBarButton inherits Rectangle {
     in property <bool> selected;
     in property <image> icon-source;
-    in property <length> icon-padding: 4px;
+    in property <length> icon-size: root.width - 8px;
 
     width: 32px;
     height: 32px;
     border-radius: 8px;
+    accessible-role: button;
 
     Image {
-        padding: root.icon-padding;
+        height: icon-size;
+        width: icon-size;
         colorize: ColorPalette.on_surface;
         source: icon-source;
     }
@@ -41,6 +43,7 @@ component UserButton inherits Rectangle {
 
     width: avatar.height;
     height: avatar.width;
+    accessible-role: button;
 
     avatar := Avatar {
         text: root.text;
@@ -88,7 +91,7 @@ export component SideBar inherits Rectangle {
                 SideBarButton {
                     selected: true;
                     icon-source: @image-url("images/heroicons/home.svg");
-                    icon-padding: 10px;
+                    icon-size: 20px;
                 }
             }
 
@@ -98,7 +101,7 @@ export component SideBar inherits Rectangle {
 
                 SideBarButton {
                     icon-source: @image-url("images/heroicons/plus.svg");
-                    icon-padding: 10px;
+                    icon-size: 20px;
                 }
             }
         }
