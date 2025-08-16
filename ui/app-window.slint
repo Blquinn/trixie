@@ -1,9 +1,11 @@
 import { Button, VerticalBox, ScrollView } from "std-widgets.slint";
 import { MiddleBar } from "middle-bar.slint";
 import { SideBar } from "side-bar.slint";
-import { Room } from "room.slint";
+import { Chat } from "chat.slint";
 
-import { AppState, Room } from "state.slint";
+import { AppState, RoomKind } from "state.slint";
+import { ColorPalette } from "styling/palette.slint";
+import { Typography } from "styling/typography.slint";
 
 export { AppState }
 
@@ -16,6 +18,17 @@ export component AppWindow inherits Window {
     HorizontalLayout {
         SideBar {}
         MiddleBar {}
-        Room {}
+
+        if AppState.selected-room.room-kind != RoomKind.none: Chat {}
+
+        if AppState.selected-room.room-kind == RoomKind.none: Rectangle {
+            background: ColorPalette.background;
+
+            Text {
+                font-size: Typography.headline_small.font-size;
+                font-weight: Typography.headline_small.font-weight;
+                text: "Select a chat";
+            }
+        }
     }
 }

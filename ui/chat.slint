@@ -1,0 +1,70 @@
+import { ColorPalette } from "styling/palette.slint";
+import { Button } from "std-widgets.slint";
+import { AppState, RoomKind } from "state.slint";
+import { Typography } from "styling/typography.slint";
+import { Avatar } from "components/avatar.slint";
+
+export component Chat inherits Rectangle {
+    background: ColorPalette.background;
+
+    VerticalLayout {
+        padding: 8px;
+
+        // Top Bar
+        HorizontalLayout {
+            alignment: space-between;
+
+            // Left side
+            HorizontalLayout {
+                spacing: 8px;
+
+                VerticalLayout {
+                    alignment: center;
+
+                    Avatar {
+                        text: "B";
+                    }
+                }
+
+                VerticalLayout {
+                    alignment: center;
+
+                    Text {
+                        text: AppState.selected-room.name;
+                        font-size: Typography.label_large.font-size;
+                        font-weight: Typography.label_large.font-weight;
+                    }
+                }
+            }
+
+            // Right side
+            HorizontalLayout {
+                spacing: 8px;
+                Button {
+                    text: "Foo";
+                }
+                Button {
+                    text: "Bar";
+                }
+            }
+        }
+
+        Rectangle {
+            vertical-stretch: 1;
+        }
+
+        Rectangle {
+            // vertical-stretch: 1;
+            // Right side
+            HorizontalLayout {
+                spacing: 8px;
+                Button {
+                    text: "Foo";
+                }
+                Button {
+                    text: "Bar";
+                }
+            }
+        }
+    }
+}

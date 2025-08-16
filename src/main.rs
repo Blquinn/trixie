@@ -2,6 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use log::info;
+use slint::Model;
 use std::error::Error;
 
 slint::include_modules!();
@@ -14,6 +15,21 @@ fn main() -> Result<(), Box<dyn Error>> {
     let ui = AppWindow::new()?;
 
     let state = ui.global::<AppState>();
+
+    state.set_dm_list(
+        [
+            User {
+                name: "User 1".into(),
+            },
+            User {
+                name: "User 2".into(),
+            },
+            User {
+                name: "User 3".into(),
+            },
+        ]
+        .into(),
+    );
 
     state.set_room_list(
         [
@@ -32,6 +48,10 @@ fn main() -> Result<(), Box<dyn Error>> {
         ]
         .into(),
     );
+
+    let first = state.get_dm_list().iter().next().unwrap();
+
+    state.set_selected_room(RoomSelection { name: first.name, room_kind: RoomKind::Dm });
 
     ui.run()?;
 

@@ -59,6 +59,9 @@ component RoomButton inherits Rectangle {
     }
 
     states [
+        pressed when ta.pressed: {
+            root.background: ColorPalette.surface_variant.darker(0.3);
+        }
         selected when root.selected: {
             root.background: ColorPalette.surface_variant;
         }
