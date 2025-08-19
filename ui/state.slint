@@ -6,6 +6,14 @@ export struct User {
     name: string,
 }
 
+export enum MessageDirection { send, receive }
+
+export struct Message {
+    direction: MessageDirection,
+    content: string,
+    time-ago: string,
+}
+
 export enum RoomKind { none, dm, room }
 
 export struct RoomSelection {
@@ -30,5 +38,34 @@ export global AppState {
         { name: "Room 6" },
         { name: "Room 7" },
         { name: "Room 8" },
+    ];
+
+    in property <[Message]> room-messages: [
+        { direction: MessageDirection.send, content: "Message 1 asldkfj askldfjalskdf aklsjdf aksljdf klasj dfklajsdfklas kldfj askljdflkasj dflkajs dlfkja skldjfalsjk dfkasljd flkasj dfkljaslkdfjlaksdfjkl alkjdflas dfajfdlajs dfklaj", time-ago: "1m" },
+        { direction: MessageDirection.receive, content: "Message 2", time-ago: "2m" },
+        { direction: MessageDirection.send, content: "Message 3", time-ago: "40m" },
+        { direction: MessageDirection.receive, content: "Message 4", time-ago: "1h" },
+        { direction: MessageDirection.receive, content: "Message 5", time-ago: "2h" },
+        { direction: MessageDirection.send, content: "Message 6", time-ago: "1d" },
+
+        { direction: MessageDirection.send, content: "Message 1", time-ago: "1m" },
+        { direction: MessageDirection.receive, content: "Message 2", time-ago: "2m" },
+        { direction: MessageDirection.send, content: "Message 3", time-ago: "40m" },
+        { direction: MessageDirection.receive, content: "Message 4", time-ago: "1h" },
+        { direction: MessageDirection.receive, content: "Message 5", time-ago: "2h" },
+        { direction: MessageDirection.send, content: "Message 6", time-ago: "1d" },
+        { direction: MessageDirection.send, content: "Message 1", time-ago: "1m" },
+        { direction: MessageDirection.receive, content: "Message 2", time-ago: "2m" },
+        { direction: MessageDirection.send, content: "Message 3", time-ago: "40m" },
+        { direction: MessageDirection.receive, content: "Message 4", time-ago: "1h" },
+        { direction: MessageDirection.receive, content: "Message 5", time-ago: "2h" },
+        { direction: MessageDirection.send, content: "Message 6", time-ago: "1d" },
+        { direction: MessageDirection.send, content: "Message 1", time-ago: "1m" },
+        { direction: MessageDirection.receive, content: "Message 2", time-ago: "2m" },
+        { direction: MessageDirection.send, content: "Message 3", time-ago: "40m" },
+        { direction: MessageDirection.receive, content: "Message 4", time-ago: "1h" },
+        { direction: MessageDirection.receive, content: "Message 5", time-ago: "2h" },
+        { direction: MessageDirection.send, content: "Message 6", time-ago: "1d" },
+
     ];
 }

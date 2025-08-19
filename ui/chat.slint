@@ -1,6 +1,6 @@
 import { ColorPalette } from "styling/palette.slint";
-import { Button, HorizontalBox, TextEdit, LineEdit } from "std-widgets.slint";
-import { AppState, RoomKind } from "state.slint";
+import { Button, HorizontalBox, TextEdit, LineEdit, ListView } from "std-widgets.slint";
+import { AppState, RoomKind, MessageDirection, RoomSelection } from "state.slint";
 import { Typography } from "styling/typography.slint";
 import { Avatar } from "components/avatar.slint";
 
@@ -43,6 +43,7 @@ export component Chat inherits Rectangle {
 
         // Top Bar
         HorizontalLayout {
+            padding-bottom: 4px;
             alignment: space-between;
 
             // Left side
@@ -92,11 +93,44 @@ export component Chat inherits Rectangle {
             }
         }
 
-        Rectangle {
-            vertical-stretch: 1;
+        lv := ListView {
+            vertical-scrollbar-policy: as-needed;
+            viewport-y: -10000000px;
+
+            property <RoomSelection> room: AppState.selected-room;
+            changed room => {
+                lv.viewport-y = -10000000px;
+            }
+
+            for message in AppState.room-messages: HorizontalLayout {
+                alignment: message.direction == MessageDirection.send ? end : start;
+
+                // Extra padding
+                VerticalLayout {
+                    alignment: center;
+                    height: t.height + 24px;
+                    width: t.width + 16px;
+
+                    Rectangle {
+                        border-radius: 16px;
+                        height: t.height + 16px;
+                        width: t.width + 24px;
+                        x: message.direction == MessageDirection.send ? -24px : 8px;
+                        background: message.direction == MessageDirection.send ? ColorPalette.primary_container : ColorPalette.secondary_container;
+
+                        t := Text {
+                            text: message.content;
+                            color: message.direction == MessageDirection.send ? ColorPalette.on_primary_container : ColorPalette.on_secondary_container;
+                            wrap: TextWrap.word-wrap;
+                            width: (self.preferred-width > root.width - 128px) ? (root.width - 128px) : self.preferred-width;
+                        }
+                    }
+                }
+            }
         }
 
         HorizontalLayout {
+            padding-top: 4px;
             spacing: 8px;
 
             VerticalLayout {
